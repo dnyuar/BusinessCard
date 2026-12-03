@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -54,35 +57,35 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun BusinessCard(name: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        val image = painterResource(id = R.drawable.android_logo)
-        Column(
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
+    val image = painterResource(id = R.drawable.android_logo)
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .background(color = Color(0xFFE57373))
+            .padding(16.dp)
+            .fillMaxSize()
+    ) {
+        Image(
+            painter = image,
+            contentDescription = "An android logo",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(200.dp)
+        )
+
+        Text(
+            text = name,
+            modifier = Modifier,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp
+        )
+
+        Text(
+            text = "Android Developer",
             modifier = Modifier
-                .fillMaxSize()
-                .background(color = Color(0xFFE57373))
-                .padding(16.dp)) {
-            Image(
-                painter = image,
-                contentDescription = "An android logo",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(200.dp)
-            )
-
-            Text(
-                text = name,
-                modifier = Modifier,
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp
-            )
-
-            Text(
-                text = "Android Developer",
-                modifier = Modifier
-            )
-        }
+        )
     }
+
 }
 
 @Preview(showBackground = true)
