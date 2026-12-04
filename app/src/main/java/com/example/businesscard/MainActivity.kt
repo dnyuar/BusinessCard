@@ -8,7 +8,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -59,46 +58,32 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun BusinessCard(name: String, modifier: Modifier = Modifier) {
     val image = painterResource(id = R.drawable.android_logo)
-    Box(modifier = modifier
-        .padding(16.dp)
-        .fillMaxSize()) {
-        Column(
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier.align(Alignment.Center)
-                .background(color = Color(0xFFE57373))
-        ) {
-            Image(
-                painter = image,
-                contentDescription = "An android logo",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(200.dp)
-            )
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .background(color = Color(0xFFE57373))
+            .padding(16.dp)
+            .fillMaxSize()
+    ) {
+        Image(
+            painter = image,
+            contentDescription = "An android logo",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(200.dp)
+        )
 
-            Text(
-                text = name,
-                modifier = Modifier,
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp
-            )
+        Text(
+            text = name,
+            modifier = Modifier,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp
+        )
 
-            Text(
-                text = "Android Developer",
-                modifier = Modifier
-            )
-        }
-
-        Column(modifier = Modifier.align(Alignment.BottomCenter)
-            .padding(bottom = 30.dp)) {
-
-            Text(
-                text = "This is a test"
-            )
-
-            Text(
-                text = "This is a test"
-            )
-        }
+        Text(
+            text = "Android Developer",
+            modifier = Modifier
+        )
     }
 
 }
