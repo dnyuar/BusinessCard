@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +71,21 @@ fun NameAndImage(name: String, modifier: Modifier = Modifier) {
 fun ContactDetails(modifier: Modifier = Modifier) {
     Column(modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(
+            painter = painterResource(id = R.drawable.baseline_email_24),
+            contentDescription = "Email icon"
+        )
+
+        Icon(
+            painter = painterResource(id = R.drawable.outline_call_24),
+            contentDescription = "Phone icon"
+        )
+
+        Icon(
+            painter = painterResource(id = R.drawable.share_24dp_e3e3e3_fill0_wght400_grad0_opsz24),
+            contentDescription = "Share icon"
+        )
+
         Text(
             text = "123-456-7890"
         )
