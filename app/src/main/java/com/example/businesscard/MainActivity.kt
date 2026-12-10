@@ -6,11 +6,16 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,8 +50,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun NameAndImage(name: String, modifier: Modifier = Modifier) {
     val image = painterResource(id = R.drawable.android_logo)
-    Column(modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Image(
             painter = image,
             contentDescription = "An android logo",
@@ -69,52 +76,76 @@ fun NameAndImage(name: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun ContactDetails(modifier: Modifier = Modifier) {
-    Column(modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(
-            painter = painterResource(id = R.drawable.baseline_email_24),
-            contentDescription = "Email icon"
-        )
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
 
-        Icon(
-            painter = painterResource(id = R.drawable.outline_call_24),
-            contentDescription = "Phone icon"
-        )
+        Row(
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.baseline_email_24),
+                contentDescription = "Email icon"
+            )
 
-        Icon(
-            painter = painterResource(id = R.drawable.share_24dp_e3e3e3_fill0_wght400_grad0_opsz24),
-            contentDescription = "Share icon"
-        )
+            Spacer(modifier = modifier.width(16.dp))
 
-        Text(
-            text = "123-456-7890"
-        )
+            Text(
+                text = "dnyuar22@gmail.com"
+            )
+        }
 
-        Text(
-            text = "@dnyuar"
-        )
+        Row(
+            horizontalArrangement = Arrangement.Center
+        ) {
 
-        Text(
-            text = "dnyuar22@gmail.com"
-        )
+            Icon(
+                painter = painterResource(id = R.drawable.outline_call_24),
+                contentDescription = "Phone icon"
+            )
+
+            Spacer(modifier = modifier.width(20.dp))
+
+            Text(
+                text = "123-456-7890"
+            )
+        }
+
+        Row(horizontalArrangement = Arrangement.Center) {
+
+            Icon(
+                painter = painterResource(id = R.drawable.share_24dp_e3e3e3_fill0_wght400_grad0_opsz24),
+                contentDescription = "Share icon"
+            )
+
+            Spacer(modifier = modifier.width(20.dp))
+
+            Text(
+                text = "@dnyuar"
+            )
+        }
     }
 }
 
 @Composable
 fun BusinessCard(name: String, modifier: Modifier = Modifier) {
-    Box(modifier = modifier
-        .fillMaxSize()
-        .background(Color(0xFFE57373))
-        .padding(16.dp),
-        ) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFFE57373))
+            .padding(16.dp)
+    ) {
         NameAndImage(
             name = name,
             modifier = modifier
-                .align(Alignment.Center))
+                .align(Alignment.Center)
+        )
         ContactDetails(
             modifier = modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 16.dp))
+                .padding(bottom = 16.dp)
+        )
     }
 }
 
